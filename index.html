@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0294: Water Plant — Simulation</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-code">G0294</span>
+        <h1 class="brand-title">Water Plant</h1>
+      </div>
+      <div class="top-controls">
+        <button id="btn-mute" class="ctrl-btn" type="button" title="Toggle Audio (M)">Audio: ON</button>
+        <button id="btn-pause" class="ctrl-btn" type="button" title="Pause / Resume (P)">Pause</button>
+        <button id="btn-restart" class="ctrl-btn ctrl-btn-accent" type="button" title="Restart Level (R)">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="960" height="600" aria-label="Water Plant 2D Simulation Canvas"></canvas>
+    </main>
+
+    <footer class="controls-legend" aria-label="Game Controls">
+      <span><strong>Move:</strong> WASD / Arrows</span>
+      <span><strong>Interact / Boost:</strong> E / Space</span>
+      <span><strong>Chem Dose:</strong> 1 / 2</span>
+      <span><strong>Energy Load:</strong> Q / Z</span>
+      <span><strong>Restart:</strong> R</span>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

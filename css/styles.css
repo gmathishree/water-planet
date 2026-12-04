@@ -1,0 +1,141 @@
+:root {
+  --bg-deep: #07131d;
+  --bg-panel: #0d2133;
+  --border-panel: #1f4464;
+  --text-main: #e6f4fa;
+  --text-muted: #8cb2c9;
+  --accent-aqua: #29d3e8;
+  --accent-chem: #4ee68d;
+  --accent-energy: #ffca3a;
+  --accent-danger: #ff5d6c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: radial-gradient(circle at 50% 20%, #0e263b 0%, var(--bg-deep) 75%);
+  color: var(--text-main);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.app-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  gap: 8px;
+}
+
+.top-bar {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-panel);
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-code {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #07131d;
+  background: var(--accent-aqua);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.top-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  background: #13314a;
+  color: var(--text-main);
+  border: 1px solid #2b5980;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.ctrl-btn:hover {
+  background: #1b4365;
+}
+
+.ctrl-btn:active {
+  transform: translateY(1px);
+}
+
+.ctrl-btn-accent {
+  border-color: var(--accent-aqua);
+  color: var(--accent-aqua);
+}
+
+.stage-wrap {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-canvas {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 960 / 600;
+  background: #061019;
+  border: 2px solid var(--border-panel);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  display: block;
+}
+
+.controls-legend {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: rgba(13, 33, 51, 0.75);
+  border: 1px solid rgba(31, 68, 100, 0.7);
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+.controls-legend strong {
+  color: var(--text-main);
+}
