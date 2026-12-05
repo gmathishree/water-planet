@@ -1,0 +1,9 @@
+{
+  "name": "water-plant-g0294",
+  "version": "1.0.0",
+  "description": "0294: Water Plant - 2D HTML5 Canvas simulation game",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

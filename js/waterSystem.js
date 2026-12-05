@@ -86,12 +86,13 @@ export function updateWaterSystem(state, levelData, dt) {
     // Apply stage-specific treatment while traversing pipe segments
     if (target.stage === "chem") {
       if (!state.chemStarvedActive) {
-        p.chemProgress = clamp(p.chemProgress + dosingMode.rate * 0.9 * dt, 0, 1.4);
+        p.chemProgress = clamp(p.chemProgress + dosingMode.rate * 0.95 * dt, 0, 1.45);
         const neededDose = 0.45 + p.turbidity * 0.85;
-        if (dosingMode.rate > neededDose + 0.42) {
+        const overdosing = state.dosingIndex > state.recommendedDosing;
+        if (overdosing && dosingMode.rate > neededDose + 0.42) {
           p.toxicity = clamp(p.toxicity + (dosingMode.rate - neededDose) * 0.48 * dt, 0, 1);
         } else {
-          p.toxicity = Math.max(0, p.toxicity - 0.15 * dt);
+          p.toxicity = Math.max(0, p.toxicity - 0.28 * dt);
         }
       }
       p.status = "treating";
