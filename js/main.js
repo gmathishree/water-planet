@@ -8,6 +8,8 @@ import { createGameEngine } from "./game.js";
 function bootstrap() {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
+  const btnL1 = document.getElementById("btn-l1");
+  const btnL2 = document.getElementById("btn-l2");
   const btnMute = document.getElementById("btn-mute");
   const btnPause = document.getElementById("btn-pause");
   const btnRestart = document.getElementById("btn-restart");
@@ -16,7 +18,10 @@ function bootstrap() {
   const audio = createAudioEngine();
 
   function syncTopButtons(state) {
+    btnL1.classList.toggle("ctrl-btn-active", state.levelIndex === 0);
+    btnL2.classList.toggle("ctrl-btn-active", state.levelIndex === 1);
     btnMute.textContent = state.muted ? "Audio: OFF" : "Audio: ON";
+    btnMute.setAttribute("aria-pressed", String(state.muted));
     btnPause.textContent = state.screen === GAME_SCREEN.PAUSED ? "Resume" : "Pause";
     btnPause.disabled =
       state.screen !== GAME_SCREEN.PLAYING && state.screen !== GAME_SCREEN.PAUSED;
@@ -29,6 +34,18 @@ function bootstrap() {
   });
 
   syncTopButtons(engine.getState());
+
+  btnL1.addEventListener("click", () => {
+    audio.unlock();
+    engine.startLevel(0, { keepScore: false });
+    btnL1.blur();
+  });
+
+  btnL2.addEventListener("click", () => {
+    audio.unlock();
+    engine.startLevel(1, { keepScore: false });
+    btnL2.blur();
+  });
 
   btnMute.addEventListener("click", () => {
     audio.unlock();
