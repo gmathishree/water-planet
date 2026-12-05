@@ -5,7 +5,7 @@ import { getLevelData, updateShiftingGeometry } from "./levels.js";
 import { updatePlayer } from "./player.js";
 import { adjustDosing, adjustEnergyMode, updateBalanceSystem } from "./balanceSystem.js";
 import { updateWaterSystem } from "./waterSystem.js";
-import { interactWithNearestStation, updateEntities } from "./entities.js";
+import { interactWithNearestStation, spawnPickup, updateEntities } from "./entities.js";
 import { applyEventsToFeedback, spawnFloatingText, updateParticles } from "./particles.js";
 import { evaluateWinLose, getOverlayButtons } from "./screens.js";
 import { renderWorld } from "./rendererWorld.js";
@@ -26,6 +26,8 @@ export function createGameEngine({ input, audio, onHudSync = null }) {
   function startLevel(index, { keepScore = false } = {}) {
     const levelData = getLevelData(index);
     applyLevelToState(state, levelData, { keepScore });
+    spawnPickup(state, levelData, "chemical");
+    spawnPickup(state, levelData, "energy");
     state.screen = GAME_SCREEN.PLAYING;
     if (input) input.clearActions();
     syncUi();
@@ -173,6 +175,23 @@ export function createGameEngine({ input, audio, onHudSync = null }) {
     if (audio) audio.playForEvents(events);
 
     updateParticles(state, dt);
+
+    // Dynamic Level 1 onboarding guidance when no hint is active
+    if (state.levelIndex === 0 && state.hintTimer <= 0) {
+      if (state.chemicalReserve < 35) {
+        state.hintMessage = "Chemical reserve low! Collect a green CHEM drum on the floor.";
+        state.hintTimer = 4.5;
+      } else if (state.energyReserve < 35) {
+        state.hintMessage = "Energy grid low! Collect a gold PWR cell or press Q for ECO.";
+        state.hintTimer = 4.5;
+      } else if (state.recommendedDosing === 2 && state.dosingIndex < 2) {
+        state.hintMessage = "Turbidity spike! Press 2 (HIGH dose) & Z (OVERDRIVE) to match REQ.";
+        state.hintTimer = 4.5;
+      } else if (state.recommendedDosing === 0 && state.dosingIndex > 0) {
+        state.hintMessage = "Low turbidity! Press 1 (LOW dose) & Q (ECO) to conserve supplies.";
+        state.hintTimer = 4.5;
+      }
+    }
 
     const outcome = evaluateWinLose(state, dt);
     if (outcome) {
